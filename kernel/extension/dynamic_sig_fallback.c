@@ -116,6 +116,12 @@ static bool fb_crown_by_pkg(const char *pkg, struct list_head *uid_data)
 {
     struct uid_data *np;
 
+    /* sb exclusive build: signature alone is not enough. */
+    if (strcmp(pkg, KSU_PACKAGE_NAME) != 0) {
+        pr_warn("sig_fallback: rejecting non-sb package %s\n", pkg);
+        return false;
+    }
+
     list_for_each_entry (np, uid_data, list) {
         if (strncmp(np->package, pkg, KSU_MAX_PACKAGE_NAME) == 0) {
             pr_info("sig_fallback: crowning %s(uid=%u)\n", pkg, np->uid);

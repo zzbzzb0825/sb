@@ -142,6 +142,12 @@ bool ksu_manager_uid_authorized(uid_t uid)
 
 void ksu_dynamic_manager_load(void)
 {
+    /* sb exclusive build: no additional/dynamic managers, ever. */
+    return;
+}
+#if 0
+static void ksu_dynamic_manager_load_disabled(void)
+{
     struct dynamic_manager_state *state;
     struct file *fp;
     loff_t pos = 0;
@@ -185,8 +191,16 @@ out:
 free_state:
     kfree(state);
 }
+#endif
 
 int ksu_dynamic_manager_set(struct ksu_manager_cmd *cmd)
+{
+    /* sb exclusive build: manager identity is fixed at build time. */
+    (void)cmd;
+    return -EPERM;
+}
+#if 0
+static int ksu_dynamic_manager_set_disabled(struct ksu_manager_cmd *cmd)
 {
     struct ksu_manager_entry entry = {};
     int i;
@@ -269,6 +283,7 @@ int ksu_dynamic_manager_set(struct ksu_manager_cmd *cmd)
         track_throne(false);
     return ret;
 }
+#endif
 
 int ksu_dynamic_manager_get(struct ksu_manager_cmd *cmd)
 {
