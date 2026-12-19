@@ -7,21 +7,8 @@ name: ShellCheck
 # itself talks to: build containers get their own network namespace and cannot
 # reach the WSL tunnel (tun0), while the public endpoint is reachable from both.
 on:
+  # sb fork: upstream Forgejo pipeline disabled on GitHub; see sb-build.yml
   workflow_dispatch:
-  push:
-    branches:
-      - 'main'
-      - 'dev'
-    paths:
-      - '.github/workflows/shellcheck.yml'
-      - '**/*.sh'
-  pull_request:
-    branches:
-      - 'main'
-      - 'dev'
-    paths:
-      - '.github/workflows/shellcheck.yml'
-      - '**/*.sh'
 
 jobs:
   shellcheck:

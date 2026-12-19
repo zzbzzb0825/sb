@@ -3,27 +3,8 @@ name: Rustfmt check
 # Self-hosted runner variant: no marketplace actions. rustfmt needs the nightly
 # toolchain because the repo uses unstable formatting options.
 on:
+  # sb fork: upstream Forgejo pipeline disabled on GitHub; see sb-build.yml
   workflow_dispatch:
-  push:
-    branches:
-      - 'main'
-      - 'dev'
-    paths:
-      - '.github/workflows/rustfmt.yml'
-      - 'userspace/**'
-      - 'rustfmt.toml'
-      - 'Cargo.toml'
-      - 'Cargo.lock'
-  pull_request:
-    branches:
-      - 'main'
-      - 'dev'
-    paths:
-      - '.github/workflows/rustfmt.yml'
-      - 'userspace/**'
-      - 'rustfmt.toml'
-      - 'Cargo.toml'
-      - 'Cargo.lock'
 
 permissions:
   checks: write

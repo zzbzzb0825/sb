@@ -4,31 +4,8 @@ name: Clippy check
 # nttld/setup-ndk are replaced with plain scripts; rustup and the NDK are cached
 # under /ci/tools on the runner host so repeat runs skip the downloads.
 on:
+  # sb fork: upstream Forgejo pipeline disabled on GitHub; see sb-build.yml
   workflow_dispatch:
-  push:
-    branches:
-      - main
-      - dev
-    paths:
-      - '.github/workflows/clippy.yml'
-      - 'userspace/**'
-      - '.github/scripts/ci/**'
-      - '.github/scripts/setup-rust-build.sh'
-      - '.github/riscv64-cargo.toml'
-      - 'Cargo.toml'
-      - 'Cargo.lock'
-  pull_request:
-    branches:
-      - main
-      - dev
-    paths:
-      - '.github/workflows/clippy.yml'
-      - 'userspace/**'
-      - '.github/scripts/ci/**'
-      - '.github/scripts/setup-rust-build.sh'
-      - '.github/riscv64-cargo.toml'
-      - 'Cargo.toml'
-      - 'Cargo.lock'
 
 env:
   RUSTFLAGS: '-Dwarnings'
